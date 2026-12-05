@@ -1,0 +1,23 @@
+Easy Play for Samsung TV (Tizen) — Prebuilt Release Distribution License
+Copyright (c) 2026 mjyoke1111
+
+Permission is hereby granted, free of charge, to any person, community catalog
+(including Apps2Samsung and Apps2Samsung/tizen-community-packages), and end user
+to download, host, bundle, and redistribute unmodified prebuilt .wgt release
+packages published from this repository (mjyoke1111/EasyPlay-Tizen), subject to
+the following conditions:
+
+1. The package must be redistributed unmodified and attributed to Easy Play
+   (https://github.com/mjyoke1111/EasyPlay-Tizen).
+2. This software is provided "as is", without warranty of any kind, express or
+   implied, including but not limited to the warranties of merchantability,
+   fitness for a particular purpose, and noninfringement. In no event shall the
+   author be liable for any claim, damages, or other liability arising from the
+   use of this software.
+
+Third-Party Open-Source Components Bundled in EasyPlay-BYO.wgt
+(No GPL, LGPL, or AGPL components are included):
+- React & ReactDOM (MIT License)
+- hls.js (Apache License 2.0)
+- mpegts.js (Apache License 2.0)
+- dash.js / dashjs (BSD-3-Clause License)
