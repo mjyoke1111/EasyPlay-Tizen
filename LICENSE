@@ -15,7 +15,7 @@ the following conditions:
    author be liable for any claim, damages, or other liability arising from the
    use of this software.
 
-Third-Party Open-Source Components Bundled in EasyPlay.wgt
+Third-Party Open-Source Components Bundled in EasyPlay-Tizen.wgt
 (No GPL, LGPL, or AGPL components are included):
 - React & ReactDOM (MIT License)
 - hls.js (Apache License 2.0)

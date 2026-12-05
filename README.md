@@ -25,13 +25,13 @@
    ```
    https://github.com/mjyoke1111/EasyPlay-Tizen
    ```
-   *(Or download `EasyPlay.wgt` from [Releases](https://github.com/mjyoke1111/EasyPlay-Tizen/releases) and use **Install a file...**.)*
+   *(Or download `EasyPlay-Tizen.wgt` from [Releases](https://github.com/mjyoke1111/EasyPlay-Tizen/releases) and use **Install a file...**.)*
 3. Launch **Easy Play** on your TV, then open **Settings → Sources** to add your own M3U playlist, Stremio addon, or **Settings → Connection** to pair with your local Easy Play server.
 
 ### Via Tizen Studio CLI
-Sign `EasyPlay.wgt` with your Samsung distributor certificate and install:
+Sign `EasyPlay-Tizen.wgt` with your Samsung distributor certificate and install:
 ```bash
-tizen install -n EasyPlay.wgt -t <your-tv-device>
+tizen install -n EasyPlay-Tizen.wgt -t <your-tv-device>
 ```
 
 ---
