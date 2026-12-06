@@ -24,7 +24,7 @@
 
 Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **Easy Play combines everything into one featherweight 10-foot cinema app:**
 
-| Capability | Easy Play Tizen (`v2.5.2`) | Typical Samsung TV Players |
+| Capability | Easy Play Tizen (`v2.5.3`) | Typical Samsung TV Players |
 |---|---|---|
 | **Cold-Boot Weight** | **626 KB** classic `file://` JS (lazy-loads HLS / DASH / MPEG-TS on play) | 2.5–6 MB upfront parse or broken ESM on `file://` |
 | **Stremio & Nuvio HTTP Stream Addons** | **Standalone on TV** (`https://…/manifest.json` & `stremio://…`, multi-source switcher) | Requires PC proxy or Stremio account login |
@@ -33,7 +33,7 @@ Most Samsung TV media players are either slow, locked behind paid subscriptions,
 | **1-URL Universal Bundle Import** | Paste **one URL** (addon, AIOMetadata, M3U, or multi-addon JSON bundle) | Retype every link individually on TV remote |
 | **Themes & TV Ergonomics** | **6 Cinema Themes × 6 Accents** (incl. OLED Black & Daylight) + **5% Overscan safe-margin** | Fixed single dark theme |
 | **Controls** | Full **Samsung Remote** (`0–9`, Back/Return, Media keys, Ch +/-) + **Gamepad** | Partial D-pad only |
-| **Optional LAN Server Companion** | **6-digit QR Quick-Pair**, Wi-Fi auto-discovery, cross-device Continue Watching & My List sync | Cloud account required |
+| **Optional LAN Server Companion** | **6-digit QR Quick-Pair**, Wi-Fi auto-discovery, cross-device Continue Watching & My List sync, Rust-accelerated desktop server (`14×` subtitle sync) | Cloud account required |
 | **Languages** | **7 languages** (English, German, Spanish, Portuguese, Indonesian, Hindi, Arabic RTL) | English only |
 | **Cost & Privacy** | **100% Free, Ad-Free, Zero Telemetry, Zero Account** | Paid tiers / ads / tracking |
 
