@@ -24,7 +24,7 @@
 
 Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **Easy Play combines everything into one featherweight 10-foot cinema app:**
 
-| Capability | Easy Play Tizen (`v2.6.2`) | Typical Samsung TV Players |
+| Capability | Easy Play Tizen (`v2.6.3`) | Typical Samsung TV Players |
 |---|---|---|
 | **Cold-Boot Weight** | **640 KB** classic `file://` JS (lazy-loads HLS / DASH / MPEG-TS on play) | 2.5–6 MB upfront parse or broken ESM on `file://` |
 | **Stremio & Nuvio HTTP Stream Addons** | **Standalone on TV** (`https://…/manifest.json` & `stremio://…`, pre-play **Stream Picker** with `4K`/`1080p`/`720p` chips) | Requires PC proxy or Stremio account login |
