@@ -266,7 +266,7 @@ jobs:
           # Keep EasyPlay-Tizen.wgt as the SINGLE release asset so Apps2Samsung's
           # single output_name manifest ("EasyPlay-Tizen.wgt") auto-syncs unambiguously.
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "easyPLAY Tizen ${TAG}" --notes-file release-notes.md
+            gh release edit "$TAG" --draft=false --title "easyPLAY Tizen ${TAG}" --notes-file release-notes.md
             gh release delete-asset "$TAG" SHA256SUMS.txt --yes >/dev/null 2>&1 || true
             gh release upload "$TAG" EasyPlay-Tizen.wgt --clobber
           else
