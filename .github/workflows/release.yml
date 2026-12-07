@@ -250,7 +250,7 @@ jobs:
 
               ## Install
               - **Apps2Samsung (Recommended):** Install **easyPLAY Tizen** directly from the community catalog — Apps2Samsung's automated `sync-packages.yml` polls published releases in this repository every 2 hours and updates the catalog automatically.
-              - **Direct `.wgt` (Tizen Studio / Device Manager):** Download `EasyPlay-Tizen.wgt`, verify `SHA256SUMS.txt`, sign with your public Samsung distributor certificate, and run `tizen install -n EasyPlay-Tizen.wgt -t <your-tv-name>`.
+              - **Direct `.wgt` (Tizen Studio / Device Manager):** Download `EasyPlay-Tizen.wgt`, verify its SHA-256 checksum below, sign with your public Samsung distributor certificate, and run `tizen install -n EasyPlay-Tizen.wgt -t <your-tv-name>`.
 
               ## Smart TV Demo
               - [Watch Voiced 1080p Smart TV Demo (Interactive Theater)](https://mjyoke1111.github.io/EasyPlay/#demos?platform=smart-tv)
@@ -263,11 +263,14 @@ jobs:
           Path("release-notes.md").write_text(notes, encoding="utf-8")
           PY
 
+          # Keep EasyPlay-Tizen.wgt as the SINGLE release asset so Apps2Samsung's
+          # single output_name manifest ("EasyPlay-Tizen.wgt") auto-syncs unambiguously.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "easyPLAY Tizen ${TAG}" --notes-file release-notes.md
-            gh release upload "$TAG" EasyPlay-Tizen.wgt SHA256SUMS.txt --clobber
+            gh release delete-asset "$TAG" SHA256SUMS.txt --yes >/dev/null 2>&1 || true
+            gh release upload "$TAG" EasyPlay-Tizen.wgt --clobber
           else
-            gh release create "$TAG" EasyPlay-Tizen.wgt SHA256SUMS.txt \
+            gh release create "$TAG" EasyPlay-Tizen.wgt \
               --title "easyPLAY Tizen ${TAG}" \
               --notes-file release-notes.md \
               --target "$GITHUB_SHA"
