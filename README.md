@@ -1,40 +1,50 @@
 <div align="center">
 
-# Easy Play for Samsung TV (Tizen)
+# easyPLAY for Samsung TV (Tizen)
 
 **The ultra-fast, cinema-grade, Bring-Your-Own-Sources media, Stremio-addon & IPTV player built specifically for Samsung Tizen 5.0–8.0+ Smart TVs.**
 
 [![Latest Release](https://img.shields.io/github/v/release/mjyoke1111/EasyPlay-Tizen?style=flat-square&color=E50914&label=Release)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/mjyoke1111/EasyPlay-Tizen/total?style=flat-square&color=22C55E&label=Downloads)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases)
 [![Samsung Tizen](https://img.shields.io/badge/Samsung_Tizen-5.0_%E2%80%93_8.0%2B-1428A0?style=flat-square)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
-[![Cold Boot JS](https://img.shields.io/badge/Cold_Boot_JS-788_KB-0EA5E9?style=flat-square)](#-technical-specifications)
-[![Price](https://img.shields.io/badge/Free_%26_Ad--Free-Zero_Account-A855F7?style=flat-square)](#-why-easy-play)
+[![Cold Boot JS](https://img.shields.io/badge/Cold_Boot_JS-%3C870_KB-0EA5E9?style=flat-square)](#-technical-specifications)
+[![Price](https://img.shields.io/badge/Free_%26_Ad--Free-Zero_Account-A855F7?style=flat-square)](#-why-easyplay)
 
 <br />
 
-<img src="assets/preview.jpg" alt="Easy Play for Samsung Tizen TV — Cinema Home Screen" width="100%" />
+<img src="assets/screenshots/01-home-midnight.jpg" alt="easyPLAY for Samsung Tizen TV — Cinema Home Screen" width="100%" />
+
+<br />
+
+<a href="https://mjyoke1111.github.io/EasyPlay/#demos?platform=smart-tv">
+  <img src="assets/demos/demo-smart-tv-thumb.jpg" alt="▶ Watch easyPLAY Samsung Smart TV Voiced Demo (1080p + Captions)" width="760" />
+</a>
+
+<br />
+
+> **▶ Watch the Voiced Samsung Smart TV Demo (1080p + Captions):** [Interactive Demo Theater](https://mjyoke1111.github.io/EasyPlay/#demos?platform=smart-tv) · [Play `demo-smart-tv.mp4`](assets/demos/demo-smart-tv.mp4) · [English Captions (`.vtt`)](assets/demos/demo-smart-tv.vtt)
 
 </div>
 
-> **100% Bring-Your-Own-Sources (BYO):** Easy Play ships with **zero media content**, **zero preset streaming sites**, **zero ads**, and **zero required accounts**. Bring your own Stremio / Nuvio HTTP stream addons, AIOMetadata catalogs, M3U / Xtream / Stalker IPTV playlists, direct HLS/DASH/MP4 streams, or pair with your own local Easy Play LAN server. Public Tizen privileges only.
+> **100% Bring-Your-Own-Sources (BYO):** **easyPLAY** ships with **zero media content**, **zero preset streaming sites**, **zero ads**, and **zero required accounts**. Bring your own Stremio / Nuvio HTTP stream addons, AIOMetadata catalogs, M3U / Xtream / Stalker IPTV playlists, direct HLS/DASH/MP4 streams, or pair with your own local easyPLAY LAN server. Public Tizen privileges only.
 
 ---
 
-## Why Easy Play
+## Why easyPLAY
 
-Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **Easy Play combines everything into one featherweight 10-foot cinema app:**
+Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **easyPLAY combines everything into one featherweight 10-foot cinema app:**
 
-| Capability | Easy Play Tizen (`v3.0.0`) | Typical Samsung TV Players |
+| Capability | easyPLAY Tizen (`v3.2.0`) | Typical Samsung TV Players |
 |---|---|---|
-| **Cold-Boot Weight** | **788 KB** classic `file://` JS (lazy-loads HLS / DASH / MPEG-TS on play) | 2.5–6 MB upfront parse or broken ESM on `file://` |
-| **Stremio & Nuvio HTTP Stream Addons** | **Standalone on TV** (`https://…/manifest.json` & `stremio://…`, pre-play **Stream Picker** with `4K`/`1080p`/`720p` chips) | Requires PC proxy or Stremio account login |
-| **AIOMetadata + Streaming Platform Pages** | **Standalone on TV** (custom Home rails, title logos, age ratings, cast, `/platform/*` hubs, **Surprise Me** discovery) | Hardcoded catalogs only |
-| **Living-Room Player Controls** | **Built-in Sleep Timer** (`15–90m` + end-of-episode HUD), **Auto-Skip Intro/Recap**, quick `-0.5s/+0.5s` subtitle timing & live stream specs pill | Basic play/pause only |
-| **Live IPTV (M3U, Xtream Codes, Stalker)** | **Built-in** with EPG, category filtering & **`0–9` numpad channel zapping** | Separate paid IPTV app required |
+| **Cold-Boot Weight** | **< 870 KB** classic `file://` JS (`~982 KB` `.wgt`, lazy-loads HLS / DASH / MPEG-TS on play, `prelaunch.support`, `-50%` D-pad reflows) | 2.5–6 MB upfront parse or broken ESM on `file://` |
+| **Stremio & Nuvio HTTP Stream Addons + Multi-Debrid** | **Standalone on TV** (`https://…/manifest.json`, `stremio://…`, **Real-Debrid / TorBox / AllDebrid / Premiumize**, **Smart Auto-Play & Dolby Vision Fallback**) | Requires PC proxy, paid subscription, or account login |
+| **AIOMetadata + Customizable Home Rows** | **Standalone on TV** (reorder/toggle Home rails, title logos, age ratings, cast, `/platform/*` hubs, **Surprise Me** discovery) | Hardcoded catalogs only |
+| **Living-Room Player Controls** | **Auto-Recovery Watchdog**, **Progressive Hold-Seek**, **Video Enhancer**, **Audio DSP**, **Dual Subtitles**, **Watch Party**, **Sleep Timer** (`15–90m`), **Auto-Skip Intro/Recap** & quick `-0.5s/+0.5s` subtitle timing | Basic play/pause only |
+| **Live IPTV (M3U, Xtream Codes, Stalker)** | **Built-in** virtualized 100k channel engine, **24h EPG Timeline Grid**, **2-Up Multi-View**, category filtering & **`0–9` numpad channel zapping** | Separate paid IPTV app required |
 | **1-URL Universal Bundle Import** | Paste **one URL** (addon, AIOMetadata, M3U, or multi-addon JSON bundle) | Retype every link individually on TV remote |
-| **Themes & TV Ergonomics** | **6 Cinema Themes × 6 Accents** (incl. OLED Black & Daylight) + **5% Overscan safe-margin** | Fixed single dark theme |
+| **Themes & TV Ergonomics** | **6 Cinema Themes × 6 Accents** (incl. OLED Black & Daylight) + **5% Overscan safe-margin** + modal D-pad focus traps | Fixed single dark theme |
 | **Controls** | Full **Samsung Remote** (`0–9`, Back/Return, Media keys, Ch +/-) + **Gamepad** | Partial D-pad only |
-| **Optional LAN Server Companion** | **6-digit QR Quick-Pair**, Wi-Fi auto-discovery, cross-device Continue Watching & My List sync, Rust-accelerated desktop server (`14×` subtitle sync) | Cloud account required |
+| **Optional LAN Server Companion** | **6-digit QR Quick-Pair**, Wi-Fi auto-discovery, cross-device Continue Watching & My List sync, **32-op FastAnything Rust-accelerated companion server** | Cloud account required |
 | **Languages** | **7 languages** (English, German, Spanish, Portuguese, Indonesian, Hindi, Arabic RTL) | English only |
 | **Cost & Privacy** | **100% Free, Ad-Free, Zero Telemetry, Zero Account** | Paid tiers / ads / tracking |
 
@@ -45,7 +55,7 @@ Most Samsung TV media players are either slow, locked behind paid subscriptions,
 ### 1. Cinema Home Screen
 Full-bleed widescreen hero carousel, quick category shortcuts, Continue Watching, My List, custom AIOMetadata Home rails, and Streaming Platform hubs — tuned for crisp 10-foot readability and instant D-pad focus rings.
 
-![Easy Play Tizen Home Screen](assets/screenshots/01-home-midnight.jpg)
+![easyPLAY Tizen Home Screen](assets/screenshots/01-home-midnight.jpg)
 
 ---
 
@@ -78,14 +88,14 @@ Add unlimited **M3U / M3U8**, **Xtream Codes**, or **Stalker Portal** playlists 
 ---
 
 ### 6. 1-URL Universal Addon, Bundle & Quick-Pair Setup
-One input box in **Settings → Sources** auto-detects whatever you paste: a **Stremio / Nuvio HTTP stream addon** (`https://…/manifest.json` or `stremio://…`), **AIOMetadata**, a **Stremio subtitle addon**, an **M3U IPTV playlist**, a custom source index, or an **Easy Play JSON bundle** that configures all of them at once.
+One input box in **Settings → Sources** auto-detects whatever you paste: a **Stremio / Nuvio HTTP stream addon** (`https://…/manifest.json` or `stremio://…`), **AIOMetadata**, a **Stremio subtitle addon**, an **M3U IPTV playlist**, a custom source index, or an **easyPLAY JSON bundle** that configures all of them at once.
 
 ![Settings Sources and Universal Importer](assets/screenshots/06-settings-sources.jpg)
 
 ---
 
 ### 7. Six Cinema Themes × Six Accents (+ OLED Black & 5% Overscan)
-Tailor the interface to your living room with **Midnight**, **OLED Black** (`#000000` true black for Samsung QD-OLED sets), **Cinema**, **Slate**, **Ember**, and **Daylight**, paired with **6 accent colors**, adjustable card density, reduced-motion mode, and a **5% TV overscan safe-margin** toggle.
+Tailor the interface to your living room with **Midnight**, **OLED Black** (`#000000` true black for Samsung QD-OLED sets), **Obsidian**, **Aurora**, **Ember**, and **Daylight**, paired with **6 accent colors**, adjustable card density, reduced-motion mode, and a **5% TV overscan safe-margin** toggle.
 
 ![Appearance Themes and Accent Colors](assets/screenshots/07-themes-appearance.jpg)
 
@@ -95,8 +105,10 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 
 ### Option 1: Via Apps2Samsung (Recommended — No Tizen Studio Needed)
 1. On your Samsung TV: open **Apps** → press **`1` `2` `3` `4` `5`** on the remote → enable **Developer Mode**, enter your PC's IP address, and reboot the TV.
-2. Open **Apps2Samsung**, search for **EasyPlay Tizen** in the community catalog, and click **Install**.
-3. Launch **Easy Play** from the TV Apps row.
+2. Open **Apps2Samsung**, search for **easyPLAY Tizen** in the community catalog, and click **Install**.
+3. Launch **easyPLAY** from the TV Apps row.
+
+> **Automatic Updates via Apps2Samsung:** Every tagged GitHub Release published in [`mjyoke1111/EasyPlay-Tizen/releases`](https://github.com/mjyoke1111/EasyPlay-Tizen/releases) attaches the verified `EasyPlay-Tizen.wgt` package and `SHA256SUMS.txt`. Apps2Samsung's automated `sync-packages.yml` workflow polls published releases every **2 hours**, automatically updating the community catalog to the latest verified release with no manual intervention required.
 
 ### Option 2: Direct `.wgt` Download (Tizen Studio / Device Manager)
 1. Download `EasyPlay-Tizen.wgt` from the [Latest Release](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest) and verify its SHA-256 checksum.
@@ -109,7 +121,7 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 
 ## 30-Second BYO Setup Guide
 
-Easy Play works **100% standalone on your Samsung TV** (no PC required), or paired with your own self-hosted LAN server:
+**easyPLAY** works **100% standalone on your Samsung TV** (no PC required), or paired with your own self-hosted LAN server:
 
 1. **Stremio / Nuvio HTTP Stream Addons (Standalone on TV):**
    Open **Settings → Sources** → paste any Stremio-protocol HTTP stream addon URL (`https://…/manifest.json` or `stremio://…`, e.g., Debrid-backed addons, AIOStreams, Nuvio HTTP stream addons, or your self-hosted Jellyfin/Plex Stremio addon) → press **Import**.
@@ -132,7 +144,7 @@ Easy Play works **100% standalone on your Samsung TV** (no PC required), or pair
      ]
    }
    ```
-5. **Optional Local Easy Play LAN Server (Zero-Typing Quick-Pair QR):**
+5. **Optional Local easyPLAY LAN Server (Zero-Typing Quick-Pair QR):**
    Open **Settings → Connection** → select your auto-discovered local server or enter its LAN IP → scan the **6-digit QR code** on your phone to pair and sync Continue Watching, My List, Favorites, and Playlists across devices.
 
 ---
@@ -155,6 +167,6 @@ Easy Play works **100% standalone on your Samsung TV** (no PC required), or pair
 
 - **Supported TVs:** Samsung Tizen **5.0 – 8.0+** (2019–2025+ models; Chromium 63+ ES2017 runtime, CSS fallbacks for older Chromium engines)
 - **Package ID:** `EasyPlayTV` (`EasyPlayTV.EasyPlay`, exact 10-character Tizen compliant)
-- **Packaging:** Classic `file://` IIFE bundle (**788 KB** cold-boot JS) + lazy-loaded Chrome 63-safe `vendor/{hls.min.js,dash.all.min.js,mpegts.js}`
-- **Tizen Privileges (Public Only):** `internet`, `network.get`, `volume.set`, `display`, `tv.inputdevice` + hardware MSE (`use.mse`, `use.mse.encrypted`)
+- **Packaging:** Classic `file://` IIFE bundle (**< 870 KB** cold-boot JS / **~982 KB** `.wgt`) + lazy-loaded Chrome 63-safe `vendor/{hls.min.js,dash.all.min.js,mpegts.js}`
+- **Tizen Privileges (Public Only):** `internet`, `network.get`, `volume.set`, `display`, `tv.inputdevice`, `productinfo` (4K UHD panel detection) + hardware MSE (`use.mse`, `use.mse.encrypted`) + `prelaunch.support`
 - **License:** See [LICENSE](LICENSE)

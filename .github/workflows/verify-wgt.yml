@@ -1,0 +1,171 @@
+name: Verify Tizen BYO Package
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-wgt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-wgt:
+    name: Verify EasyPlay-Tizen.wgt Structure, Privileges & Strict BYO Separation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify EasyPlay-Tizen.wgt integrity, Tizen rules & strict BYO separation
+        run: |
+          python3 - <<'PY'
+          import base64
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          import zipfile
+
+          WGT = "EasyPlay-Tizen.wgt"
+          PUBLIC_TIZEN_PRIVILEGES = {
+              "http://tizen.org/privilege/internet",
+              "http://tizen.org/privilege/network.get",
+              "http://tizen.org/privilege/volume.set",
+              "http://tizen.org/privilege/display",
+              "http://tizen.org/privilege/tv.inputdevice",
+              "http://developer.samsung.com/privilege/productinfo",
+          }
+
+          def dec(b64: str) -> str:
+              return base64.b64decode(b64).decode("utf-8")
+
+          FORBIDDEN_PATTERNS = [
+              ("external feed repo", re.compile(re.escape(dec("RWFzeVBsYXktRmVlZHM=")), re.I)),
+              ("non-BYO brand", re.compile(re.escape(dec("YW5hbnRwbGF5")), re.I)),
+              ("preset list", re.compile(r"\b" + re.escape(dec("Zm1oeQ==")) + r"\b", re.I)),
+              ("sports feed A", re.compile(r"\b" + re.escape(dec("bWF0Y2hvcmE=")) + r"\b", re.I)),
+              ("sports feed B", re.compile(r"\b" + re.escape(dec("Y3JpY2hk")) + r"\b", re.I)),
+              ("non-Tizen app repo URL", re.compile(re.escape(dec("bWp5b2tlMTExMS9FYXN5UGxheQ==")) + r"(?!-Tizen)", re.I)),
+              ("raw github host", re.compile(re.escape(dec("cmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbQ==")), re.I)),
+              ("preset domain A", re.compile(re.escape(dec("Y2luZWpveS5waw==")), re.I)),
+              ("preset domain B", re.compile(re.escape(dec("cml2ZXN0cmVhbS5hcHA=")), re.I)),
+              ("preset domain C", re.compile(re.escape(dec("dmlkcGxheS50bw==")), re.I)),
+          ]
+
+          errors = []
+
+          if not os.path.isfile(WGT):
+              sys.exit(f"FAIL: missing {WGT}")
+          size = os.path.getsize(WGT)
+          if size < 200 * 1024:
+              errors.append(f"{WGT} too small ({size} bytes)")
+
+          with zipfile.ZipFile(WGT, "r") as zf:
+              bad_member = zf.testzip()
+              if bad_member is not None:
+                  errors.append(f"Corrupt zip entry: {bad_member}")
+              names = set(zf.namelist())
+
+              for req in (
+                  "config.xml",
+                  "index.html",
+                  "icon-117.png",
+                  "vendor/hls.min.js",
+                  "vendor/dash.all.min.js",
+                  "vendor/mpegts.js",
+              ):
+                  if req not in names:
+                      errors.append(f"Missing required entry in {WGT}: {req}")
+
+              for n in names:
+                  if "\\" in n:
+                      errors.append(f"Non-POSIX backslash path in {WGT}: {n}")
+                  low = n.lower()
+                  if low.endswith(".apk") or low.endswith(".webmanifest") or os.path.basename(low) == "sw.js":
+                      errors.append(f"Forbidden file leaked into {WGT}: {n}")
+
+              cfg = zf.read("config.xml").decode("utf-8", errors="replace")
+              html = zf.read("index.html").decode("utf-8", errors="replace")
+
+              # Validate XML well-formedness
+              try:
+                  ET.fromstring(cfg)
+              except ET.ParseError as exc:
+                  errors.append(f"config.xml is not valid XML: {exc}")
+
+              app_m = re.search(r'<tizen:application\s+id="([^"]+)"\s+package="([^"]+)"', cfg)
+              if not app_m:
+                  errors.append("config.xml missing <tizen:application id=... package=...>")
+              else:
+                  app_id, pkg_id = app_m.group(1), app_m.group(2)
+                  if pkg_id != "EasyPlayTV" or not re.fullmatch(r"[0-9A-Za-z]{10}", pkg_id):
+                      errors.append(f"Invalid 10-char Tizen package ID: {pkg_id!r}")
+                  if not app_id.startswith(f"{pkg_id}."):
+                      errors.append(f"App ID {app_id!r} must start with {pkg_id}.")
+
+              if not re.search(r'<tizen:profile\s+name="tv"', cfg):
+                  errors.append("config.xml missing tv profile")
+              if not re.search(r'<tizen:setting\b[^>]*hwkey-event="enable"', cfg):
+                  errors.append("config.xml missing hwkey-event=enable")
+              if not re.search(r'<tizen:content-security-policy>[\s\S]*?\bws:', cfg, re.I):
+                  errors.append("config.xml missing <tizen:content-security-policy> with ws:")
+
+              privs = re.findall(r'<tizen:privilege\b[^>]*\bname="([^"]+)"', cfg)
+              if not privs:
+                  errors.append("config.xml declares no privileges")
+              disallowed = [p for p in privs if p not in PUBLIC_TIZEN_PRIVILEGES]
+              if disallowed:
+                  errors.append(f"Non-public/restricted Tizen privileges found: {disallowed}")
+
+              if re.search(r'type\s*=\s*["\']?module\b', html, re.I):
+                  errors.append("index.html must not use type=module (file:// compat)")
+              if re.search(r'\bcrossorigin\b|\bmodulepreload\b', html, re.I):
+                  errors.append("index.html must not contain crossorigin or modulepreload")
+              if "$WEBAPIS/webapis/webapis.js" not in html:
+                  errors.append("index.html missing $WEBAPIS/webapis/webapis.js")
+
+              tv_bundles = [n for n in names if re.fullmatch(r"assets/index-tv-[\w-]+\.js", n)]
+              if not tv_bundles:
+                  errors.append("No classic assets/index-tv-*.js bundle found in .wgt")
+
+              # Scan all text/code entries inside .wgt for strict BYO separation
+              wgt_texts = [("wgt:config.xml", cfg), ("wgt:index.html", html)]
+              for b in tv_bundles:
+                  wgt_texts.append((f"wgt:{b}", zf.read(b).decode("utf-8", errors="replace")))
+
+              for src_name, content in wgt_texts:
+                  for label, pat in FORBIDDEN_PATTERNS:
+                      if pat.search(content):
+                          errors.append(f"Strict BYO violation ({label}) in {src_name}")
+
+          # Scan repository documentation files & verify referenced local assets exist
+          for doc in ("README.md", "LICENSE"):
+              if not os.path.isfile(doc):
+                  errors.append(f"Missing required repo file: {doc}")
+                  continue
+              text = open(doc, encoding="utf-8").read()
+              for label, pat in FORBIDDEN_PATTERNS:
+                  if pat.search(text):
+                      errors.append(f"Strict BYO violation ({label}) in {doc}")
+              if doc == "README.md":
+                  for m in re.finditer(r'(?:src="|!\[[^\]]*\]\()([^")]+)', text):
+                      ref = m.group(1)
+                      if ref.startswith(("http://", "https://", "#")):
+                          continue
+                      if not os.path.exists(ref):
+                          errors.append(f"Broken local reference in README.md: {ref}")
+
+          if errors:
+              print("Tizen BYO verification FAILED:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print(f"PASS: {WGT} ({size // 1024} KB), privileges ({len(privs)} public), and strict BYO checks passed.")
+          PY

@@ -1,0 +1,274 @@
+name: Release Tizen BYO Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v3.2.0; defaults to v<config.xml version>)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify & Publish EasyPlay-Tizen.wgt Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          import zipfile
+
+          ref_type = os.environ.get("GITHUB_REF_TYPE", "")
+          ref_name = os.environ.get("GITHUB_REF_NAME", "")
+          input_tag = os.environ.get("INPUT_TAG", "").strip()
+
+          if ref_type == "tag" and ref_name:
+              tag = ref_name
+          elif input_tag:
+              tag = input_tag
+          else:
+              with zipfile.ZipFile("EasyPlay-Tizen.wgt", "r") as zf:
+                  cfg = zf.read("config.xml").decode("utf-8", errors="replace")
+              m = re.search(r'<widget\b[^>]*\bversion="([^"]+)"', cfg)
+              if not m:
+                  sys.exit("FAIL: unable to read widget version from EasyPlay-Tizen.wgt/config.xml")
+              tag = f"v{m.group(1)}"
+
+          if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", tag):
+              sys.exit(f"FAIL: invalid release tag {tag!r} (expected vX.Y.Z)")
+
+          version = tag[1:]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"tag={tag}\n")
+              fh.write(f"version={version}\n")
+          print(f"Resolved release tag={tag} version={version}")
+          PY
+
+      - name: Verify EasyPlay-Tizen.wgt structure, privileges, size, version & strict BYO separation
+        env:
+          EXPECTED_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          import zipfile
+
+          WGT = "EasyPlay-Tizen.wgt"
+          EXPECTED_VERSION = os.environ["EXPECTED_VERSION"]
+          MAX_COLD_BOOT_JS_BYTES = 900 * 1024
+
+          PUBLIC_TIZEN_PRIVILEGES = {
+              "http://tizen.org/privilege/internet",
+              "http://tizen.org/privilege/network.get",
+              "http://tizen.org/privilege/volume.set",
+              "http://tizen.org/privilege/display",
+              "http://tizen.org/privilege/tv.inputdevice",
+              "http://developer.samsung.com/privilege/productinfo",
+          }
+
+          def dec(b64: str) -> str:
+              return base64.b64decode(b64).decode("utf-8")
+
+          FORBIDDEN_PATTERNS = [
+              ("external feed repo", re.compile(re.escape(dec("RWFzeVBsYXktRmVlZHM=")), re.I)),
+              ("non-BYO brand", re.compile(re.escape(dec("YW5hbnRwbGF5")), re.I)),
+              ("preset list", re.compile(r"\b" + re.escape(dec("Zm1oeQ==")) + r"\b", re.I)),
+              ("sports feed A", re.compile(r"\b" + re.escape(dec("bWF0Y2hvcmE=")) + r"\b", re.I)),
+              ("sports feed B", re.compile(r"\b" + re.escape(dec("Y3JpY2hk")) + r"\b", re.I)),
+              ("non-Tizen app repo URL", re.compile(re.escape(dec("bWp5b2tlMTExMS9FYXN5UGxheQ==")) + r"(?!-Tizen)", re.I)),
+              ("raw github host", re.compile(re.escape(dec("cmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbQ==")), re.I)),
+              ("preset domain A", re.compile(re.escape(dec("Y2luZWpveS5waw==")), re.I)),
+              ("preset domain B", re.compile(re.escape(dec("cml2ZXN0cmVhbS5hcHA=")), re.I)),
+              ("preset domain C", re.compile(re.escape(dec("dmlkcGxheS50bw==")), re.I)),
+          ]
+
+          errors = []
+
+          if not os.path.isfile(WGT):
+              sys.exit(f"FAIL: missing {WGT}")
+          size = os.path.getsize(WGT)
+          if size < 200 * 1024:
+              errors.append(f"{WGT} too small ({size} bytes)")
+
+          with zipfile.ZipFile(WGT, "r") as zf:
+              bad_member = zf.testzip()
+              if bad_member is not None:
+                  errors.append(f"Corrupt zip entry: {bad_member}")
+              names = set(zf.namelist())
+
+              for req in (
+                  "config.xml",
+                  "index.html",
+                  "icon-117.png",
+                  "vendor/hls.min.js",
+                  "vendor/dash.all.min.js",
+                  "vendor/mpegts.js",
+              ):
+                  if req not in names:
+                      errors.append(f"Missing required entry in {WGT}: {req}")
+
+              for n in names:
+                  if "\\" in n:
+                      errors.append(f"Non-POSIX backslash path in {WGT}: {n}")
+                  low = n.lower()
+                  if low.endswith(".apk") or low.endswith(".webmanifest") or os.path.basename(low) == "sw.js":
+                      errors.append(f"Forbidden file leaked into {WGT}: {n}")
+
+              cfg = zf.read("config.xml").decode("utf-8", errors="replace")
+              html = zf.read("index.html").decode("utf-8", errors="replace")
+
+              try:
+                  ET.fromstring(cfg)
+              except ET.ParseError as exc:
+                  errors.append(f"config.xml is not valid XML: {exc}")
+
+              ver_m = re.search(r'<widget\b[^>]*\bversion="([^"]+)"', cfg)
+              if not ver_m:
+                  errors.append("config.xml missing widget version attribute")
+              elif ver_m.group(1) != EXPECTED_VERSION:
+                  errors.append(
+                      f"config.xml version ({ver_m.group(1)!r}) does not match release tag version ({EXPECTED_VERSION!r})"
+                  )
+
+              app_m = re.search(r'<tizen:application\s+id="([^"]+)"\s+package="([^"]+)"', cfg)
+              if not app_m:
+                  errors.append("config.xml missing <tizen:application id=... package=...>")
+              else:
+                  app_id, pkg_id = app_m.group(1), app_m.group(2)
+                  if pkg_id != "EasyPlayTV" or not re.fullmatch(r"[0-9A-Za-z]{10}", pkg_id):
+                      errors.append(f"Invalid 10-char Tizen package ID: {pkg_id!r}")
+                  if not app_id.startswith(f"{pkg_id}."):
+                      errors.append(f"App ID {app_id!r} must start with {pkg_id}.")
+
+              if not re.search(r'<tizen:profile\s+name="tv"', cfg):
+                  errors.append("config.xml missing tv profile")
+              if not re.search(r'<tizen:setting\b[^>]*hwkey-event="enable"', cfg):
+                  errors.append("config.xml missing hwkey-event=enable")
+              if not re.search(r'<tizen:content-security-policy>[\s\S]*?\bws:', cfg, re.I):
+                  errors.append("config.xml missing <tizen:content-security-policy> with ws:")
+
+              privs = re.findall(r'<tizen:privilege\b[^>]*\bname="([^"]+)"', cfg)
+              if not privs:
+                  errors.append("config.xml declares no privileges")
+              disallowed = [p for p in privs if p not in PUBLIC_TIZEN_PRIVILEGES]
+              if disallowed:
+                  errors.append(f"Non-public/restricted Tizen privileges found: {disallowed}")
+
+              if re.search(r'type\s*=\s*["\']?module\b', html, re.I):
+                  errors.append("index.html must not use type=module (file:// compat)")
+              if re.search(r'\bcrossorigin\b|\bmodulepreload\b', html, re.I):
+                  errors.append("index.html must not contain crossorigin or modulepreload")
+              if "$WEBAPIS/webapis/webapis.js" not in html:
+                  errors.append("index.html missing $WEBAPIS/webapis/webapis.js")
+
+              tv_bundles = [n for n in names if re.fullmatch(r"assets/index-tv-[\w-]+\.js", n)]
+              if not tv_bundles:
+                  errors.append("No classic assets/index-tv-*.js bundle found in .wgt")
+
+              wgt_texts = [("wgt:config.xml", cfg), ("wgt:index.html", html)]
+              js_sizes = []
+              for b in tv_bundles:
+                  raw_js = zf.read(b)
+                  js_sizes.append((b, len(raw_js)))
+                  if len(raw_js) >= MAX_COLD_BOOT_JS_BYTES:
+                      errors.append(
+                          f"Cold-boot JS bundle {b} exceeds 900 KB limit ({len(raw_js) // 1024} KB)"
+                      )
+                  wgt_texts.append((f"wgt:{b}", raw_js.decode("utf-8", errors="replace")))
+
+              for src_name, content in wgt_texts:
+                  for label, pat in FORBIDDEN_PATTERNS:
+                      if pat.search(content):
+                          errors.append(f"Strict BYO violation ({label}) in {src_name}")
+
+          for doc in ("README.md", "LICENSE"):
+              if not os.path.isfile(doc):
+                  errors.append(f"Missing required repo file: {doc}")
+                  continue
+              text = open(doc, encoding="utf-8").read()
+              for label, pat in FORBIDDEN_PATTERNS:
+                  if pat.search(text):
+                      errors.append(f"Strict BYO violation ({label}) in {doc}")
+
+          if errors:
+              print("Tizen BYO release verification FAILED:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          js_summary = ", ".join(f"{b}={sz // 1024} KB" for b, sz in js_sizes)
+          print(
+              f"PASS: {WGT} ({size // 1024} KB), version={EXPECTED_VERSION}, "
+              f"JS=({js_summary}), privileges ({len(privs)} public), and strict BYO checks passed."
+          )
+          PY
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          sha256sum EasyPlay-Tizen.wgt > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish idempotent GitHub Release (Apps2Samsung compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import textwrap
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          sha = Path("SHA256SUMS.txt").read_text(encoding="utf-8").strip().split()[0]
+          notes = textwrap.dedent(f"""\
+              # easyPLAY for Samsung TV (Tizen) {tag}
+
+              Strict **Bring-Your-Own-Sources (BYO)** release package for Samsung **Tizen 5.0–8.0+** Smart TVs (`EasyPlayTV.EasyPlay`, public privileges only, classic `file://` ES2017 IIFE bundle, `< 870 KB` cold-boot JS).
+
+              ## Install
+              - **Apps2Samsung (Recommended):** Install **easyPLAY Tizen** directly from the community catalog — Apps2Samsung's automated `sync-packages.yml` polls published releases in this repository every 2 hours and updates the catalog automatically.
+              - **Direct `.wgt` (Tizen Studio / Device Manager):** Download `EasyPlay-Tizen.wgt`, verify `SHA256SUMS.txt`, sign with your public Samsung distributor certificate, and run `tizen install -n EasyPlay-Tizen.wgt -t <your-tv-name>`.
+
+              ## Smart TV Demo
+              - [Watch Voiced 1080p Smart TV Demo (Interactive Theater)](https://mjyoke1111.github.io/EasyPlay/#demos?platform=smart-tv)
+
+              ## SHA-256 Checksum
+              ```text
+              {sha}  EasyPlay-Tizen.wgt
+              ```
+          """)
+          Path("release-notes.md").write_text(notes, encoding="utf-8")
+          PY
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "easyPLAY Tizen ${TAG}" --notes-file release-notes.md
+            gh release upload "$TAG" EasyPlay-Tizen.wgt SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" EasyPlay-Tizen.wgt SHA256SUMS.txt \
+              --title "easyPLAY Tizen ${TAG}" \
+              --notes-file release-notes.md \
+              --target "$GITHUB_SHA"
+          fi
