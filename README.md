@@ -34,10 +34,10 @@
 
 Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **easyPLAY combines everything into one featherweight 10-foot cinema app:**
 
-| Capability | easyPLAY Tizen (`v3.4.0`) | Typical Samsung TV Players |
+| Capability | easyPLAY Tizen (`v3.4.1`) | Typical Samsung TV Players |
 |---|---|---|
 | **Cold-Boot Weight** | **< 900 KB** classic `file://` JS (`~988 KB` `.wgt`, pre-paint `.is-tv`, GPU outline focus rings, lazy-loads HLS / DASH / MPEG-TS on play, `prelaunch.support`, zero idle rail observers) | 2.5–6 MB upfront parse or broken ESM on `file://` |
-| **Stremio & Nuvio HTTP Stream Addons + Multi-Debrid** | **Standalone on TV** (`https://…/manifest.json`, `stremio://…`, **Real-Debrid / TorBox / AllDebrid / Premiumize**, **Smart Auto-Play & Dolby Vision Fallback**) | Requires PC proxy, paid subscription, or account login |
+| **Stremio & Nuvio HTTP Stream Addons + Multi-Debrid** | **Standalone on TV** (`https://…/manifest.json`, `stremio://…`, `nuvio://…`, up to 24 stream / 16 catalog / 8 parallel subtitle addons, **Real-Debrid / TorBox / AllDebrid / Premiumize**, **Smart Auto-Play & Dolby Vision Fallback**) | Requires PC proxy, paid subscription, or account login |
 | **AIOMetadata + Customizable Home Rows** | **Standalone on TV** (reorder/toggle Home rails, title logos, age ratings, cast, `/platform/*` hubs, **Surprise Me** discovery) | Hardcoded catalogs only |
 | **Living-Room Player Controls** | **Auto-Recovery Watchdog**, **Progressive Hold-Seek**, **Video Enhancer**, **Audio DSP**, **Dual Subtitles**, **Watch Party**, **Sleep Timer** (`15–90m`), **Auto-Skip Intro/Recap** & quick `-0.5s/+0.5s` subtitle timing | Basic play/pause only |
 | **Live IPTV (M3U, Xtream Codes, Stalker)** | **Built-in** virtualized 100k channel engine, **24h EPG Timeline Grid**, **2-Up Multi-View**, category filtering & **`0–9` numpad channel zapping** | Separate paid IPTV app required |
@@ -88,7 +88,7 @@ Add unlimited **M3U / M3U8**, **Xtream Codes**, or **Stalker Portal** playlists 
 ---
 
 ### 6. 1-URL Universal Addon, Bundle & Quick-Pair Setup
-One input box in **Settings → Sources** auto-detects whatever you paste: a **Stremio / Nuvio HTTP stream addon** (`https://…/manifest.json` or `stremio://…`), **AIOMetadata**, a **Stremio subtitle addon**, an **M3U IPTV playlist**, a custom source index, or an **easyPLAY JSON bundle** that configures all of them at once.
+One input box in **Settings → Sources** auto-detects whatever you paste: a **Stremio / Nuvio HTTP stream addon** (`https://…/manifest.json`, `stremio://…`, or `nuvio://…`), **AIOMetadata**, up to **8 parallel Stremio subtitle addons**, an **M3U IPTV playlist**, a custom source index, or an **easyPLAY JSON bundle** that configures all of them in one click.
 
 ![Settings Sources and Universal Importer](assets/screenshots/06-settings-sources.jpg)
 
@@ -124,8 +124,8 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 **easyPLAY** works **100% standalone on your Samsung TV** (no PC required), or paired with your own self-hosted LAN server:
 
 1. **Stremio / Nuvio HTTP Stream Addons (Standalone on TV):**
-   Open **Settings → Sources** → paste any Stremio-protocol HTTP stream addon URL (`https://…/manifest.json` or `stremio://…`, e.g., Debrid-backed addons, AIOStreams, Nuvio HTTP stream addons, or your self-hosted Jellyfin/Plex Stremio addon) → press **Import**.
-   *(Direct HTTP/HLS/DASH/MP4 stream URLs play natively on the TV; raw P2P `infoHash`-only torrent links without an HTTP/Debrid proxy are not supported in TV browsers.)*
+   Open **Settings → Sources** → paste any Stremio-protocol HTTP stream addon URL (`https://…/manifest.json`, `stremio://…`, or `nuvio://…`, e.g., Debrid-backed addons, AIOStreams, Nuvio HTTP stream addons, or your self-hosted Jellyfin/Plex Stremio addon) → press **Import**.
+   *(Direct HTTP/HLS/DASH/MP4 stream URLs play natively on the TV; raw P2P `infoHash` Debrid auto-resolution and sandboxed Nuvio JS scrapers work automatically whenever paired to your local easyPLAY Desktop/Docker server.)*
 2. **AIOMetadata Catalogs & Platform Hubs (Standalone on TV):**
    Open **Settings → Sources** (or **Settings → AIOMetadata**) → paste your AIOMetadata `manifest.json` or `stremio://…` link to enable custom Home rails, title logos, age ratings, cast photos, and individual streaming platform pages.
 3. **Live IPTV Playlists (Standalone on TV):**
