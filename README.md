@@ -2,11 +2,12 @@
 
 # easyPLAY for Samsung TV (Tizen)
 
-**The ultra-fast, cinema-grade, Bring-Your-Own-Sources media, Stremio-addon & IPTV player built specifically for Samsung Tizen 5.0–8.0+ Smart TVs.**
+**The ultra-fast, cinema-grade, Bring-Your-Own-Sources media, Stremio-addon & IPTV player built specifically for Samsung Tizen 5.0–10.0 Smart TVs.**
 
 [![Latest Release](https://img.shields.io/github/v/release/mjyoke1111/EasyPlay-Tizen?style=flat-square&color=E50914&label=Release)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/mjyoke1111/EasyPlay-Tizen/total?style=flat-square&color=22C55E&label=Downloads)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases)
-[![Samsung Tizen](https://img.shields.io/badge/Samsung_Tizen-5.0_%E2%80%93_8.0%2B-1428A0?style=flat-square)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
+[![Samsung Tizen](https://img.shields.io/badge/Samsung_Tizen-5.0_%E2%80%93_10.0-1428A0?style=flat-square)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
+[![Real Tizen 10.0 CI](https://img.shields.io/github/actions/workflow/status/mjyoke1111/EasyPlay/emulator-e2e.yml?branch=main&style=flat-square&label=Real%20Tizen%2010.0%20KVM)](https://github.com/mjyoke1111/EasyPlay/actions/workflows/emulator-e2e.yml)
 [![Cold Boot JS](https://img.shields.io/badge/Cold_Boot_JS-%3C900_KB-0EA5E9?style=flat-square)](#-technical-specifications)
 [![Price](https://img.shields.io/badge/Free_%26_Ad--Free-Zero_Account-A855F7?style=flat-square)](#-why-easyplay)
 
@@ -108,7 +109,7 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 2. Open **Apps2Samsung**, search for **easyPLAY Tizen** in the community catalog, and click **Install**.
 3. Launch **easyPLAY** from the TV Apps row.
 
-> **Automatic Updates via Apps2Samsung:** Every tagged GitHub Release published in [`mjyoke1111/EasyPlay-Tizen/releases`](https://github.com/mjyoke1111/EasyPlay-Tizen/releases) attaches the verified `EasyPlay-Tizen.wgt` package and `SHA256SUMS.txt`. Apps2Samsung's automated `sync-packages.yml` workflow polls published releases every **2 hours**, automatically updating the community catalog to the latest verified release with no manual intervention required.
+> **Automatic Updates via Apps2Samsung:** Every tagged GitHub Release published in [`mjyoke1111/EasyPlay-Tizen/releases`](https://github.com/mjyoke1111/EasyPlay-Tizen/releases) attaches the single verified `EasyPlay-Tizen.wgt` package (with its SHA-256 checksum published in the release notes). Apps2Samsung's automated `sync-packages.yml` workflow polls published releases every **2 hours**, automatically updating the community catalog to the latest verified release with no manual intervention required.
 
 ### Option 2: Direct `.wgt` Download (Tizen Studio / Device Manager)
 1. Download `EasyPlay-Tizen.wgt` from the [Latest Release](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest) and verify its SHA-256 checksum.
@@ -165,8 +166,9 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 
 ## Technical Specifications
 
-- **Supported TVs:** Samsung Tizen **5.0 – 8.0+** (2019–2025+ models; Chromium 63+ ES2017 runtime, CSS fallbacks for older Chromium engines)
+- **Supported TVs:** Samsung Tizen **5.0 – 10.0** (2019–2026+ models; Chromium 63+ ES2017 runtime, CSS fallbacks for older Chromium engines; verified in CI on real Tizen 10.0 OS KVM WRT)
 - **Package ID:** `EasyPlayTV` (`EasyPlayTV.EasyPlay`, exact 10-character Tizen compliant)
-- **Packaging:** Classic `file://` IIFE bundle (**< 900 KB** cold-boot JS / **~988 KB** `.wgt`) + lazy-loaded Chrome 63-safe `vendor/{hls.min.js,dash.all.min.js,mpegts.js}`
+- **Packaging:** Classic `file://` IIFE bundle (**< 900 KB** cold-boot JS / **~1.0 MB** `.wgt`) + lazy-loaded Chrome 63-safe `vendor/{hls.min.js,dash.all.min.js,mpegts.js}`
 - **Tizen Privileges (Public Only):** `internet`, `network.get`, `volume.set`, `display`, `tv.inputdevice`, `productinfo` (4K UHD panel detection) + hardware MSE (`use.mse`, `use.mse.encrypted`) + `prelaunch.support`
+- **Documentation & Support:** [easyPLAY Homepage](https://mjyoke1111.github.io/EasyPlay/) · [Smart TV Build & Install Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/BUILD-TV.md) · [Addons, Debrid & IPTV Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/ADDONS-AND-DEBRID.md) · [Support & Troubleshooting](https://github.com/mjyoke1111/EasyPlay/blob/main/SUPPORT.md)
 - **License:** See [LICENSE](LICENSE)
