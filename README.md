@@ -10,6 +10,9 @@
 [![Real Tizen 10.0 CI](https://img.shields.io/github/actions/workflow/status/mjyoke1111/EasyPlay/emulator-e2e.yml?branch=main&style=flat-square&label=Real%20Tizen%2010.0%20KVM)](https://github.com/mjyoke1111/EasyPlay/actions/workflows/emulator-e2e.yml)
 [![Cold Boot JS](https://img.shields.io/badge/Cold_Boot_JS-%3C900_KB-0EA5E9?style=flat-square)](#-technical-specifications)
 [![Price](https://img.shields.io/badge/Free_%26_Ad--Free-Zero_Account-A855F7?style=flat-square)](#-why-easyplay)
+[![GitHub Stars](https://img.shields.io/github/stars/mjyoke1111/EasyPlay-Tizen?style=for-the-badge&color=FBBF24&label=Stars)](https://github.com/mjyoke1111/EasyPlay-Tizen/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/mjyoke1111/EasyPlay-Tizen?style=for-the-badge&color=38BDF8&label=Forks)](https://github.com/mjyoke1111/EasyPlay-Tizen/network/members)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E)](https://buymeacoffee.com/mjyoke1111)
 
 <br />
 
@@ -172,3 +175,14 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 - **Tizen Privileges (Public Only):** `internet`, `network.get`, `volume.set`, `display`, `tv.inputdevice`, `productinfo` (4K UHD panel detection) + hardware MSE (`use.mse`, `use.mse.encrypted`) + `prelaunch.support`
 - **Documentation & Support:** [easyPLAY Main Repository](https://github.com/mjyoke1111/EasyPlay) · [easyPLAY Homepage](https://mjyoke1111.github.io/EasyPlay/) · [Smart TV Build & Install Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/BUILD-TV.md) · [Addons, Debrid & IPTV Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/ADDONS-AND-DEBRID.md) · [Support & Troubleshooting](https://github.com/mjyoke1111/EasyPlay/blob/main/SUPPORT.md)
 - **License:** See [LICENSE](LICENSE)
+
+## Support
+
+<p align="center">
+  If <strong>easyPLAY for Samsung TV</strong> saves you time, consider supporting ongoing development:
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/mjyoke1111" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48">
+  </a>
+</p>
