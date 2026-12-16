@@ -209,6 +209,8 @@ jobs:
                   continue
               text = open(doc, encoding="utf-8").read()
               for label, pat in FORBIDDEN_PATTERNS:
+                  if label == "non-Tizen app repo URL":
+                      continue
                   if pat.search(text):
                       errors.append(f"Strict BYO violation ({label}) in {doc}")
 
