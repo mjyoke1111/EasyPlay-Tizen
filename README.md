@@ -10,6 +10,7 @@
 [![Real Tizen 10.0 CI](https://img.shields.io/github/actions/workflow/status/mjyoke1111/EasyPlay/emulator-e2e.yml?branch=main&style=flat-square&label=Real%20Tizen%2010.0%20KVM)](https://github.com/mjyoke1111/EasyPlay/actions/workflows/emulator-e2e.yml)
 [![Cold Boot JS](https://img.shields.io/badge/Cold_Boot_JS-%3C900_KB-0EA5E9?style=flat-square)](#-technical-specifications)
 [![Price](https://img.shields.io/badge/Free_%26_Ad--Free-Zero_Account-A855F7?style=flat-square)](#-why-easyplay)
+[![License: Prebuilt BYO Dist](https://img.shields.io/badge/License-Prebuilt%20BYO%20Dist-A78BFA?style=for-the-badge)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/mjyoke1111/EasyPlay-Tizen?style=for-the-badge&color=FBBF24&label=Stars)](https://github.com/mjyoke1111/EasyPlay-Tizen/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/mjyoke1111/EasyPlay-Tizen?style=for-the-badge&color=38BDF8&label=Forks)](https://github.com/mjyoke1111/EasyPlay-Tizen/network/members)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E)](https://buymeacoffee.com/mjyoke1111)
