@@ -39,9 +39,9 @@
 
 Most Samsung TV media players are either slow, locked behind paid subscriptions, limited to a single protocol (only IPTV *or* only Stremio), or crash on Tizen 5.0–5.5 (2019–2020) sets. **easyPLAY combines everything into one featherweight 10-foot cinema app:**
 
-| Capability | easyPLAY Tizen (`v3.9.5`) | Typical Samsung TV Players |
+| Capability | easyPLAY Tizen (`v3.9.6`) | Typical Samsung TV Players |
 |---|---|---|
-| **Cold-Boot Weight** | **< 800 KB** (`669 KB` BYO cold-boot JS, `890 KB` `.wgt`, pre-paint `.is-tv`, GPU outline focus rings, lazy-loads `vendor/{standalone,i18n-locales,party-engine,hls,dash,mpegts}.js`, `prelaunch.support`, zero idle rail observers) | 2.5–6 MB upfront parse or broken ESM on `file://` |
+| **Cold-Boot Weight** | **< 800 KB** (`678 KB` BYO cold-boot JS, `895 KB` `.wgt`, pre-paint `.is-tv`, GPU outline focus rings, lazy-loads `vendor/{standalone,i18n-locales,party-engine,hls,dash,mpegts}.js`, `prelaunch.support`, zero idle rail observers) | 2.5–6 MB upfront parse or broken ESM on `file://` |
 | **Stremio & Nuvio HTTP Stream Addons + Multi-Debrid** | **Standalone on TV** (`https://…/manifest.json`, `stremio://…`, `nuvio://…`, up to 24 stream / 16 catalog / 8 parallel subtitle addons, **Real-Debrid / TorBox / AllDebrid / Premiumize**, **Smart Auto-Play & Dolby Vision Fallback**) | Requires PC proxy, paid subscription, or account login |
 | **AIOMetadata + Customizable Home Rows** | **Standalone on TV** (reorder/toggle Home rails, title logos, age ratings, cast, `/platform/*` hubs, **Surprise Me** discovery) | Hardcoded catalogs only |
 | **Living-Room Player Controls** | **Auto-Recovery Watchdog**, **Progressive Hold-Seek**, **Trailer-Free 4K Source Racing**, **Video Enhancer**, **Audio DSP**, **Dual Subtitles**, **Overlay Swipe Watch Party Lounge**, **Sleep Timer** (`15–90m`), **Auto-Skip Intro/Recap** & quick `-0.5s/+0.5s` subtitle timing | Basic play/pause only |
@@ -172,7 +172,7 @@ Tailor the interface to your living room with **Midnight**, **OLED Black** (`#00
 
 - **Supported TVs:** Samsung Tizen **5.0 – 10.0** (2019–2026+ models; Chromium 63+ ES2017 runtime, CSS fallbacks for older Chromium engines; verified in CI on real Tizen 10.0 OS KVM WRT)
 - **Package ID:** `EasyPlayTV` (`EasyPlayTV.EasyPlay`, exact 10-character Tizen compliant)
-- **Packaging:** Classic `file://` IIFE bundle (**`669 KB`** BYO cold-boot JS / **`890 KB`** `.wgt`) + lazy-loaded Chrome 63-safe `vendor/{standalone.js,i18n-locales.js,party-engine.js,hls.min.js,dash.all.min.js,mpegts.js}`
+- **Packaging:** Classic `file://` IIFE bundle (**`678 KB`** BYO cold-boot JS / **`895 KB`** `.wgt`) + lazy-loaded Chrome 63-safe `vendor/{standalone.js,i18n-locales.js,party-engine.js,hls.min.js,dash.all.min.js,mpegts.js}`
 - **Tizen Privileges (Public Only):** `internet`, `network.get`, `volume.set`, `display`, `tv.inputdevice`, `productinfo` (4K UHD panel detection) + hardware MSE (`use.mse`, `use.mse.encrypted`) + `prelaunch.support`
 - **Documentation & Support:** [easyPLAY Main Repository](https://github.com/mjyoke1111/EasyPlay) · [easyPLAY Homepage](https://mjyoke1111.github.io/EasyPlay/) · [Smart TV Build & Install Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/BUILD-TV.md) · [Addons, Debrid & IPTV Guide](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/ADDONS-AND-DEBRID.md) · [Support & Troubleshooting](https://github.com/mjyoke1111/EasyPlay/blob/main/SUPPORT.md)
 - **License:** See [LICENSE](LICENSE)
