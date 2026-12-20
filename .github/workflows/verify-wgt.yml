@@ -134,6 +134,20 @@ jobs:
               if not tv_bundles:
                   errors.append("No classic assets/index-tv-*.js bundle found in .wgt")
 
+              # Regression guard for issue #1: the IPTV "Add playlist" form must stay
+              # TV-input safe. Pre-v3.9.5 builds rendered the playlist type as a native
+              # <select> (freezes Samsung Tizen WebKit) and the TV key handler swallowed
+              # D-pad input while a form control was focused.
+              tv_js = "\n".join(zf.read(b).decode("utf-8", errors="replace") for b in tv_bundles)
+              if "radiogroup" not in tv_js or "Playlist type" not in tv_js:
+                  errors.append(
+                      "TV input regression: IPTV playlist type is not rendered as a TV-safe radiogroup chip group"
+                  )
+              if "65376" not in tv_js or "65385" not in tv_js:
+                  errors.append(
+                      "TV input regression: Samsung Tizen IME Done/Cancel keycodes (65376/65385) are not handled"
+                  )
+
               # Scan all text/code entries inside .wgt for strict BYO separation
               wgt_texts = [("wgt:config.xml", cfg), ("wgt:index.html", html)]
               for b in tv_bundles:
