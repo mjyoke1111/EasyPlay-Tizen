@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   release:
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
     name: Verify & Publish EasyPlay-Tizen.wgt Release
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -291,3 +293,12 @@ jobs:
               --notes-file release-notes.md \
               --target "$GITHUB_SHA"
           fi
+
+  release-preflight:
+    needs: release
+    if: ${{ !contains(needs.release.outputs.tag, '-') }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/release-preflight.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
