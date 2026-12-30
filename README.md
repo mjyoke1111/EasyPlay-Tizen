@@ -5,7 +5,7 @@
 **The ultra-fast, cinema-grade, Bring-Your-Own-Sources media, Stremio-addon & IPTV player built specifically for Samsung Tizen 5.0–10.0 Smart TVs.**
 
 [![Latest Release](docs/badge-release.svg)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
-[![Downloads](docs/badge-downloads.svg)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases)
+[![Downloads](https://badge-service.mjyoke1111.workers.dev/mjyoke1111/EasyPlay-Tizen.svg)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases)
 [![Samsung Tizen](docs/badge-samsung-tizen.svg)](https://github.com/mjyoke1111/EasyPlay-Tizen/releases/latest)
 [![Real Tizen 10.0 CI](docs/badge-real-tizen-10-0-kvm.svg)](https://github.com/mjyoke1111/EasyPlay/actions/workflows/emulator-e2e.yml)
 [![Cold Boot JS](docs/badge-cold-boot-js.svg)](#-technical-specifications)
