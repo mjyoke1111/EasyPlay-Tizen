@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="230" height="28" viewBox="0 0 230 28" role="img" aria-label="License: Prebuilt BYO Dist">
-  <title>License: Prebuilt BYO Dist</title>
-  <rect width="230" height="28" rx="4" fill="#A78BFA"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="28" viewBox="0 0 184 28" role="img" aria-label="License: NOASSERTION">
+  <title>License: NOASSERTION</title>
+  <rect width="184" height="28" rx="4" fill="#A78BFA"/>
   <rect width="77" height="28" rx="4" fill="#0B192E"/><path d="M77 0h6v28h-6z" fill="#A78BFA"/>
   <g text-anchor="middle" dominant-baseline="central" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">
     <text x="38.5" y="14" fill="#FFFFFF">LICENSE</text>
-    <text x="153.5" y="14" fill="#FFFFFF">PREBUILT BYO DIST</text>
+    <text x="130.5" y="14" fill="#FFFFFF">NOASSERTION</text>
   </g>
 </svg>
